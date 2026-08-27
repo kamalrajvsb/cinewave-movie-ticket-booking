@@ -1287,9 +1287,114 @@
       ],
       "createdAt": "2026-08-27T11:21:50.000Z",
       "updatedAt": "2026-08-27T11:21:50.000Z"
+    },
+    {
+      "id": "bk-1787846538145",
+      "bookingReference": "CW-2026-000103",
+      "customerId": "usr-customer-1",
+      "movieId": "mov-1",
+      "theatreId": "th-1",
+      "screenId": "scr-1-1",
+      "showId": "sh-101",
+      "selectedSeats": [
+        {
+          "seatNumber": "A1",
+          "row": "A",
+          "seatType": "VIP",
+          "price": 27
+        },
+        {
+          "seatNumber": "A2",
+          "row": "A",
+          "seatType": "VIP",
+          "price": 27
+        }
+      ],
+      "numberOfTickets": 2,
+      "ticketPrice": 15,
+      "totalAmount": 54,
+      "bookingDate": "2026-08-27",
+      "bookingStatus": "CANCELLED",
+      "customerConfirmation": true,
+      "paymentStatus": "REFUNDED",
+      "customerDetails": {
+        "name": "Test QA Customer",
+        "email": "qa@cinewave.com",
+        "phone": "+1 (555) 777-8888"
+      },
+      "auditLog": [
+        {
+          "stage": "Booking Request",
+          "timestamp": "27/8/2026, 9:32:18 pm",
+          "action": "Initiated case for 2 ticket(s)",
+          "performedBy": "Test QA Customer"
+        },
+        {
+          "stage": "Movie & Show Selection",
+          "timestamp": "27/8/2026, 9:32:18 pm",
+          "action": "Selected Avengers: Endgame at CineWave Central (10:30)",
+          "performedBy": "Test QA Customer"
+        },
+        {
+          "stage": "Seat Selection",
+          "timestamp": "27/8/2026, 9:32:18 pm",
+          "action": "Allocated seats: A1, A2",
+          "performedBy": "Seat Allocation Engine"
+        },
+        {
+          "stage": "Customer Confirmation",
+          "timestamp": "27/8/2026, 9:32:18 pm",
+          "action": "Customer verified summary and confirmed",
+          "performedBy": "Test QA Customer"
+        },
+        {
+          "stage": "Booking Processing",
+          "timestamp": "27/8/2026, 9:32:18 pm",
+          "action": "Verified seat availability lock and generated CW-2026-000103",
+          "performedBy": "CineWave Workflow Engine"
+        },
+        {
+          "stage": "Booking Confirmation",
+          "timestamp": "27/8/2026, 9:32:18 pm",
+          "action": "Booking successfully confirmed and marked PAID",
+          "performedBy": "System"
+        },
+        {
+          "stage": "Status Transition: CANCELLED",
+          "timestamp": "27/8/2026, 9:32:18 pm",
+          "action": "Status changed from CONFIRMED to CANCELLED",
+          "performedBy": "QA Test Runner",
+          "notes": "Automated test cancellation"
+        }
+      ],
+      "createdAt": "2026-08-27T16:02:18.143Z",
+      "updatedAt": "2026-08-27T16:02:18.170Z",
+      "cancellationReason": "Automated test cancellation"
     }
   ],
   "notifications": [
+    {
+      "bookingId": "bk-1787846538145",
+      "customerId": "usr-customer-1",
+      "type": "BOOKING_CANCELLED",
+      "subject": "CineWave Booking Cancelled: CW-2026-000103",
+      "message": "Your booking CW-2026-000103 for Avengers: Endgame has been cancelled.\nSeats have been released. Refund processed where applicable.",
+      "status": "UNREAD",
+      "recipientEmail": "qa@cinewave.com",
+      "id": "notif-1787846538172-822",
+      "createdAt": "2026-08-27T16:02:18.172Z"
+    },
+    {
+      "bookingId": "bk-1787846538145",
+      "customerId": "usr-customer-1",
+      "type": "BOOKING_CONFIRMATION",
+      "subject": "CineWave Booking Confirmation: Avengers: Endgame (CW-2026-000103)",
+      "message": "Your movie ticket booking has been confirmed successfully.\n\nBooking Reference: CW-2026-000103\nMovie: Avengers: Endgame\nTheatre: CineWave Central\nDate: 2026-08-27\nShow Time: 10:30\nSeats: A1 (VIP), A2 (VIP)\nTotal Amount Paid: $54.00\n\nThank you for choosing CineWave Entertainment!",
+      "status": "UNREAD",
+      "recipientEmail": "qa@cinewave.com",
+      "id": "notif-1787846538148-527",
+      "createdAt": "2026-08-27T16:02:18.148Z"
+    },
     {
       "id": "notif-1001",
       "bookingId": "bk-1001",
@@ -1313,5 +1418,5 @@
       "recipientEmail": "customer@cinewave.com"
     }
   ],
-  "bookingCounter": 103
+  "bookingCounter": 104
 }
